@@ -1,749 +1,1048 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laboratorio PB</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d1028">
+    <title>LABORATORIO PB - Mantenimiento Preventivo</title>
 
-<style>
-*{box-sizing:border-box}
+    <style>
+        :root {
+            --vino: #6d1028;
+            --vino-oscuro: #49091a;
+            --rojo: #dc3545;
+            --verde: #198754;
+            --azul: #0d6efd;
+            --gris: #f3f4f6;
+            --blanco: #ffffff;
+            --texto: #252525;
+        }
 
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f0f1;
- color:#333;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-header{
- background:#6d1028;
- color:white;
- text-align:center;
- padding:25px;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--gris);
+            color: var(--texto);
+        }
 
-header h1{margin:0;font-size:32px}
-header h2{font-size:18px;font-weight:normal}
+        header {
+            background: linear-gradient(135deg, var(--vino-oscuro), var(--vino));
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px #0002;
+        }
 
-.contenedor{
- max-width:1100px;
- margin:25px auto;
- padding:20px;
-}
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
 
-.panel{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:12px;
- margin-bottom:25px;
-}
+        header p {
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
 
-.tarjeta{
- background:white;
- padding:18px 8px;
- text-align:center;
- border-radius:9px;
- border-top:5px solid #6d1028;
- box-shadow:0 2px 7px #0002;
-}
+        .contenedor {
+            width: min(1250px, 95%);
+            margin: 25px auto;
+        }
 
-.tarjeta strong{
- display:block;
- font-size:28px;
- color:#6d1028;
-}
+        .estado-conexion {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 7px #0000000d;
+        }
 
-.tarjeta span{font-size:13px}
+        #conexion {
+            font-weight: bold;
+            color: #b02a37;
+        }
 
-.tarjeta.roja{
- border-top-color:#c00020;
-}
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
 
-.tarjeta.roja strong{
- color:#c00020;
-}
+        .panel h2 {
+            color: var(--vino);
+            margin-bottom: 18px;
+            font-size: 21px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
 
-.formulario{
- background:white;
- padding:25px;
- border-radius:10px;
- box-shadow:0 2px 8px #0002;
-}
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
 
-h3{
- color:#6d1028;
- border-bottom:2px solid #6d1028;
- padding-bottom:10px;
-}
+        .estadistica {
+            padding: 20px 15px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:17px;
-}
+        .estadistica h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
 
-.campo{
- display:flex;
- flex-direction:column;
-}
+        .estadistica strong {
+            font-size: 32px;
+        }
 
-label{
- font-weight:bold;
- margin-bottom:7px;
-}
+        .fondo-vino { background: var(--vino); }
+        .fondo-verde { background: var(--verde); }
+        .fondo-azul { background: var(--azul); }
+        .fondo-rojo { background: var(--rojo); }
+        .fondo-gris { background: #555; }
 
-input,select,textarea{
- padding:11px;
- border:1px solid #ccc;
- border-radius:6px;
- font-size:15px;
- width:100%;
-}
+        .equipos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+            gap: 10px;
+        }
 
-textarea{min-height:90px}
+        .equipo {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 13px 5px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--vino);
+            transition: .2s;
+        }
 
-.completo{grid-column:1/-1}
+        .equipo:hover {
+            background: #f8e9ed;
+            border-color: var(--vino);
+        }
 
-.contador{
- background:#f5e9ed;
- padding:18px;
- border-radius:8px;
- text-align:center;
-}
+        .equipo.seleccionado {
+            background: var(--vino);
+            color: white;
+            border-color: var(--vino);
+        }
 
-#tiempo{
- font-size:30px;
- font-weight:bold;
- color:#6d1028;
- margin:12px;
-}
+        .equipo.completo {
+            border-color: var(--verde);
+        }
 
-.horas-efectivas{
- background:white;
- border:1px solid #6d1028;
- border-radius:8px;
- padding:15px;
- margin-top:12px;
-}
+        .equipo.correctivo {
+            border-color: var(--rojo);
+        }
 
-.horas-efectivas strong{
- display:block;
- font-size:25px;
- color:#6d1028;
- margin-top:8px;
-}
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-.alerta{
- background:#fff0c2;
- color:#805500;
- padding:15px;
- border-radius:8px;
- font-weight:bold;
- text-align:center;
- margin-top:12px;
-}
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
 
-.alerta.roja{
- background:#f9dfe1;
- color:#a00018;
-}
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
 
-.alerta.verde{
- background:#dff3e4;
- color:#17652a;
-}
+        label {
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
 
-.oculto{display:none!important}
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+            outline: none;
+        }
 
-button{
- background:#6d1028;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:6px;
- cursor:pointer;
- margin:4px;
-}
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--vino);
+            box-shadow: 0 0 0 2px #6d10281a;
+        }
 
-button:hover{background:#941b3c}
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
 
-.guardar{
- width:100%;
- font-size:17px;
- margin-top:20px;
- padding:15px;
-}
+        .cronometro {
+            background: #f8f1f3;
+            border: 1px solid #e7cbd3;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
 
-#resultado{
- padding:17px;
- text-align:center;
- font-size:18px;
- font-weight:bold;
- border-radius:7px;
- margin-top:10px;
-}
+        .cronometro h3 {
+            color: var(--vino);
+            margin-bottom: 10px;
+        }
 
-.preventivo{background:#dff3e4;color:#17652a}
-.correctivo{background:#f9dfe1;color:#a00018}
+        #tiempo {
+            font-size: 35px;
+            font-weight: bold;
+            color: var(--vino);
+            margin: 12px 0;
+            font-variant-numeric: tabular-nums;
+        }
 
-#mensaje{
- text-align:center;
- color:#17652a;
- font-weight:bold;
- margin-top:12px;
-}
+        .botones-crono {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-.login-fondo{
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- background:#6d1028;
- padding:20px;
-}
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
 
-.login{
- background:white;
- width:100%;
- max-width:380px;
- padding:35px;
- border-radius:12px;
- text-align:center;
- box-shadow:0 5px 20px #0004;
-}
+        button:hover {
+            filter: brightness(.92);
+        }
 
-.login h1{color:#6d1028}
-.login input{text-align:center;margin:15px 0}
-.login button{width:100%;padding:14px}
-#error{color:#b00020}
+        .btn-vino { background: var(--vino); color: white; }
+        .btn-verde { background: var(--verde); color: white; }
+        .btn-rojo { background: var(--rojo); color: white; }
+        .btn-azul { background: var(--azul); color: white; }
+        .btn-gris { background: #666; color: white; }
 
-@media(max-width:900px){
- .panel{grid-template-columns:repeat(3,1fr)}
-}
+        .resumen-horas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
 
-@media(max-width:750px){
- .panel{grid-template-columns:repeat(2,1fr)}
- .grid{grid-template-columns:1fr}
- .completo{grid-column:auto}
-}
-</style>
+        .dato-horas {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .dato-horas span {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .dato-horas strong {
+            font-size: 22px;
+            color: var(--vino);
+        }
+
+        .alerta {
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .alerta-verde {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .alerta-roja {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .alerta-amarilla {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .acciones button {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .mensaje {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #555;
+            min-height: 18px;
+        }
+
+        .pie {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            #tiempo {
+                font-size: 29px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- ACCESO -->
-<div id="acceso" class="login-fondo">
- <div class="login">
-  <h1>LABORATORIO PB</h1>
-  <p>Ingrese la contraseña para acceder al sistema</p>
-  <input type="password" id="clave"
-  placeholder="Contraseña"
-  onkeydown="if(event.key==='Enter')entrar()">
-  <button onclick="entrar()">INGRESAR</button>
-  <p id="error"></p>
- </div>
-</div>
-
-<!-- SISTEMA -->
-<div id="sistema" class="oculto">
-
 <header>
- <h1>LABORATORIO PB</h1>
- <h2>MANTENIMIENTO PREVENTIVO</h2>
+    <h1>LABORATORIO PB</h1>
+    <p>MANTENIMIENTO PREVENTIVO</p>
 </header>
 
-<div class="contenedor">
+<main class="contenedor">
 
-<h3>Panel general de equipos</h3>
+    <div class="estado-conexion">
+        <strong>Estado de almacenamiento:</strong>
+        <span id="conexion">Conectando con la nube...</span>
+    </div>
 
-<div class="panel">
+    <section class="panel">
+        <h2>Panel general</h2>
 
- <div class="tarjeta">
-  <strong id="total">0</strong>
-  <span>Equipos registrados</span>
- </div>
+        <div class="estadisticas">
+            <div class="estadistica fondo-vino">
+                <h3>Total de equipos</h3>
+                <strong id="totalEquipos">30</strong>
+            </div>
 
- <div class="tarjeta">
-  <strong id="operativos">0</strong>
-  <span>Operativos</span>
- </div>
+            <div class="estadistica fondo-verde">
+                <h3>Mantenimiento preventivo</h3>
+                <strong id="totalPreventivo">0</strong>
+            </div>
 
- <div class="tarjeta">
-  <strong id="nooperativos">0</strong>
-  <span>No operativos</span>
- </div>
+            <div class="estadistica fondo-azul">
+                <h3>Equipos registrados</h3>
+                <strong id="totalRegistrados">0</strong>
+            </div>
 
- <div class="tarjeta">
-  <strong id="preventivos">0</strong>
-  <span>Mantenimiento preventivo</span>
- </div>
+            <div class="estadistica fondo-rojo">
+                <h3>No corresponde a mantenimiento preventivo</h3>
+                <strong id="totalCorrectivo">0</strong>
+            </div>
 
- <div class="tarjeta roja">
-  <strong id="correctivos">0</strong>
-  <span>No corresponde a mantenimiento preventivo</span>
- </div>
+            <div class="estadistica fondo-gris">
+                <h3>Pendientes de registro</h3>
+                <strong id="totalPendientes">30</strong>
+            </div>
+        </div>
+    </section>
 
-</div>
+    <section class="panel">
+        <h2>Selección de equipos</h2>
+        <div class="equipos" id="listaEquipos"></div>
+    </section>
 
-<div class="formulario">
+    <section class="panel">
+        <h2 id="tituloEquipo">Registro del equipo</h2>
 
-<h3>Registro individual del equipo</h3>
+        <form id="formularioEquipo">
 
-<div class="grid">
+            <div class="formulario">
 
-<div class="campo">
-<label>Código del equipo</label>
-<input list="codigos" id="codigo"
-placeholder="Seleccione C1 hasta C30"
-onchange="cambiarEquipo()">
-<datalist id="codigos"></datalist>
-</div>
+                <div class="campo">
+                    <label for="marca">Marca del equipo</label>
+                    <input type="text" id="marca" placeholder="Ingrese la marca">
+                </div>
 
-<div class="campo">
-<label>Marca</label>
-<input list="marcas" id="marca">
-<datalist id="marcas">
-<option>HP</option>
-<option>Lenovo</option>
-<option>Dell</option>
-<option>Acer</option>
-<option>Asus</option>
-<option>Samsung</option>
-<option>Apple</option>
-<option>Toshiba</option>
-</datalist>
-</div>
+                <div class="campo">
+                    <label for="serie">Número de serie</label>
+                    <input type="text" id="serie" placeholder="Ingrese el número de serie">
+                </div>
 
-<div class="campo">
-<label>Número de serie</label>
-<input id="serie">
-</div>
+                <div class="campo">
+                    <label for="anio">Año del equipo</label>
+                    <input type="number" id="anio" placeholder="Ej. 2024" min="1900" max="2100">
+                </div>
 
-<div class="campo">
-<label>Año</label>
-<input type="number" id="anio">
-</div>
+                <div class="campo">
+                    <label for="horometro">Horómetro aproximado (horas)</label>
+                    <input type="number" id="horometro" min="0" step="0.01" placeholder="Ingrese las horas">
+                </div>
 
-<div class="campo">
-<label>Odómetro aproximado (horas acumuladas)</label>
-<input type="number" id="odometro"
-min="0" step="0.01" value="0"
-oninput="actualizarTiempo()">
-</div>
+                <div class="campo">
+                    <label for="estado">Estado del equipo</label>
+                    <select id="estado">
+                        <option value="">Seleccione el estado</option>
+                        <option value="Operativo">Operativo</option>
+                        <option value="En mantenimiento">En mantenimiento</option>
+                        <option value="Fuera de servicio">Fuera de servicio</option>
+                    </select>
+                </div>
 
-<div class="campo">
-<label>Estado del equipo</label>
-<select id="estado">
-<option value="">Seleccione</option>
-<option>Operativo</option>
-<option>No operativo</option>
-</select>
-</div>
+                <div class="campo">
+                    <label for="sistema">Sistema operativo</label>
+                    <select id="sistema">
+                        <option value="">Seleccione el sistema</option>
+                        <option value="Windows 10">Windows 10</option>
+                        <option value="Windows 11">Windows 11</option>
+                        <option value="Linux">Linux</option>
+                        <option value="Otro">Otro</option>
+                        <option value="No aplica">No aplica</option>
+                    </select>
+                </div>
 
-<div class="campo">
-<label>Sistema operativo</label>
-<input list="sistemas" id="sistema">
-<datalist id="sistemas">
-<option>Windows 10</option>
-<option>Windows 11</option>
-<option>Windows 8</option>
-<option>Linux</option>
-<option>Ubuntu</option>
-<option>macOS</option>
-</datalist>
-</div>
+                <div class="campo">
+                    <label for="tipoMantenimiento">Tipo de mantenimiento</label>
+                    <select id="tipoMantenimiento">
+                        <option value="">Seleccione el tipo</option>
+                        <option value="Preventivo">Preventivo</option>
+                        <option value="Correctivo">Correctivo</option>
+                        <option value="No requiere mantenimiento">No requiere mantenimiento</option>
+                    </select>
+                </div>
 
-<div class="campo">
-<label>Tipo de mantenimiento</label>
-<select id="tipo" onchange="actualizarAviso()">
-<option>Preventivo</option>
-<option>Correctivo</option>
-</select>
-</div>
+                <div class="campo">
+                    <label for="fallaPrincipal">Falla principal</label>
+                    <select id="fallaPrincipal">
+                        <option value="">Seleccione una opción</option>
+                        <option value="No presenta fallas">No presenta fallas</option>
+                        <option value="Problema de encendido">Problema de encendido</option>
+                        <option value="Problema de sistema operativo">Problema de sistema operativo</option>
+                        <option value="Problema de hardware">Problema de hardware</option>
+                        <option value="Problema de conexión">Problema de conexión</option>
+                        <option value="Sobrecalentamiento">Sobrecalentamiento</option>
+                        <option value="Lentitud del equipo">Lentitud del equipo</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
 
-<!-- CONTADOR DE HORAS -->
-<div class="campo completo">
+                <div class="campo">
+                    <label for="fallasAdicionales">Fallas adicionales</label>
+                    <select id="fallasAdicionales">
+                        <option value="">Seleccione una opción</option>
+                        <option value="Ninguna">Ninguna</option>
+                        <option value="Problema de teclado">Problema de teclado</option>
+                        <option value="Problema de pantalla">Problema de pantalla</option>
+                        <option value="Problema de batería">Problema de batería</option>
+                        <option value="Problema de memoria RAM">Problema de memoria RAM</option>
+                        <option value="Problema de almacenamiento">Problema de almacenamiento</option>
+                        <option value="Problema de ventilación">Problema de ventilación</option>
+                        <option value="Problema de periféricos">Problema de periféricos</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
 
-<h3>Odómetro actual - Horas efectivas</h3>
+                <div class="campo completo">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" placeholder="Ingrese las observaciones del equipo"></textarea>
+                </div>
 
-<div class="contador">
+                <div class="campo completo">
+                    <div class="cronometro">
+                        <h3>Contador de horas de funcionamiento</h3>
 
- <div id="tiempo">00:00:00</div>
+                        <div id="tiempo">00:00:00</div>
 
- <button onclick="iniciar()">Iniciar contador</button>
- <button onclick="pausar()">Pausar</button>
- <button onclick="reiniciar()">Reiniciar</button>
+                        <div class="botones-crono">
+                            <button type="button" class="btn-verde" id="iniciar">Iniciar</button>
+                            <button type="button" class="btn-rojo" id="pausar">Pausar</button>
+                            <button type="button" class="btn-gris" id="reiniciar">Reiniciar contador</button>
+                        </div>
+                    </div>
 
- <div class="horas-efectivas">
-  Horas efectivas totales del equipo
-  <strong id="horasActuales">0.00 horas</strong>
- </div>
+                    <div class="resumen-horas">
+                        <div class="dato-horas">
+                            <span>Horómetro aproximado</span>
+                            <strong id="horasAproximadas">0.00 h</strong>
+                        </div>
 
- <div id="alertaHoras" class="alerta verde">
-  NO HA EXCEDIDO EL LÍMITE DE MANTENIMIENTO PREVENTIVO.
- </div>
+                        <div class="dato-horas">
+                            <span>Horas del contador</span>
+                            <strong id="horasContador">0.00 h</strong>
+                        </div>
 
-</div>
-</div>
+                        <div class="dato-horas">
+                            <span>Total efectivo</span>
+                            <strong id="horasEfectivas">0.00 h</strong>
+                        </div>
+                    </div>
 
-<!-- FALLAS -->
-<div class="campo completo">
-<h3>Fallas y condiciones del equipo</h3>
+                    <div id="alertaHoras" class="alerta alerta-verde">
+                        No se ha superado el límite de 500 horas.
+                    </div>
+                </div>
 
-<label>Falla principal</label>
+            </div>
 
-<select id="falla" onchange="evaluar()">
+            <div class="acciones">
+                <button type="submit" class="btn-vino">Guardar registro</button>
+                <button type="button" class="btn-azul" id="limpiar">Limpiar formulario</button>
+            </div>
 
-<option value="">Seleccione una falla</option>
+            <p class="mensaje" id="mensaje"></p>
 
-<optgroup label="Fallas de mantenimiento preventivo">
-<option value="preventivo">Acumulación de polvo</option>
-<option value="preventivo">Ventiladores sucios</option>
-<option value="preventivo">Ventilación obstruida</option>
-<option value="preventivo">Teclado sucio</option>
-<option value="preventivo">Mouse sucio</option>
-<option value="preventivo">Pantalla sucia</option>
-<option value="preventivo">Cables desordenados</option>
-<option value="preventivo">Revisión de conexiones</option>
-<option value="preventivo">Actualizaciones pendientes</option>
-<option value="preventivo">Archivos temporales acumulados</option>
-<option value="preventivo">Revisión de antivirus</option>
-<option value="preventivo">Mantenimiento de programas</option>
-<option value="preventivo">Revisión de temperatura</option>
-<option value="preventivo">Revisión de rendimiento</option>
-<option value="preventivo">Limpieza interna general</option>
-</optgroup>
+        </form>
+    </section>
 
-<optgroup label="Fallas que no corresponden al mantenimiento preventivo">
-<option value="correctivo">Disco duro dañado</option>
-<option value="correctivo">Memoria RAM defectuosa</option>
-<option value="correctivo">Pantalla sin imagen</option>
-<option value="correctivo">Sistema operativo dañado</option>
-<option value="correctivo">Fuente de poder defectuosa</option>
-<option value="correctivo">Placa madre dañada</option>
-<option value="correctivo">Teclado que no funciona</option>
-<option value="correctivo">Mouse que no funciona</option>
-<option value="correctivo">Puerto USB dañado</option>
-<option value="correctivo">Equipo que no enciende</option>
-<option value="correctivo">Ventilador averiado</option>
-<option value="correctivo">Conector de alimentación dañado</option>
-<option value="correctivo">Pantalla rota</option>
-<option value="correctivo">Falla de tarjeta de red</option>
-<option value="correctivo">Virus que afecta el funcionamiento</option>
-<option value="correctivo">BIOS dañada</option>
-<option value="correctivo">Batería defectuosa</option>
-</optgroup>
+</main>
 
-</select>
-</div>
+<footer class="pie">
+    LABORATORIO PB - Sistema de control de mantenimiento
+</footer>
 
-<!-- FALLAS ADICIONALES -->
-<div class="campo completo">
-
-<label>Fallas adicionales</label>
-
-<select id="fallaAdicionalOpcion">
-<option value="">Seleccione una falla adicional</option>
-<option>Teclas faltantes en el teclado</option>
-<option>Teclado defectuoso</option>
-<option>Teclas que no responden</option>
-<option>Mouse con botones dañados</option>
-<option>Mouse desconectado</option>
-<option>Cable de alimentación faltante</option>
-<option>Cable de video faltante</option>
-<option>Monitor con daños</option>
-<option>Carcasa rota</option>
-<option>Bisagras dañadas</option>
-<option>Puertos USB defectuosos</option>
-<option>Conectores flojos</option>
-<option>Parlantes que no funcionan</option>
-<option>Micrófono defectuoso</option>
-<option>Cámara web que no funciona</option>
-<option>Falta de accesorios</option>
-<option>Otro</option>
-</select>
-
-</div>
-
-<div class="campo completo">
-<div id="resultado" class="oculto"></div>
-</div>
-
-<div class="campo completo">
-<label>Observaciones del equipo</label>
-<textarea id="observaciones"></textarea>
-</div>
-
-</div>
-
-<button class="guardar" onclick="guardar()">
-GUARDAR REGISTRO DEL EQUIPO
-</button>
-
-<div id="mensaje"></div>
-
-</div>
-</div>
-</div>
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
 
-// CONTRASEÑA
-const CLAVE="34";
+/*
+    CONFIGURACIÓN DE FIREBASE
 
-function entrar(){
- if(document.getElementById("clave").value===CLAVE){
-  document.getElementById("acceso").classList.add("oculto");
-  document.getElementById("sistema").classList.remove("oculto");
- }else{
-  document.getElementById("error").textContent="Contraseña incorrecta";
- }
+    Reemplaza los valores de ejemplo por los datos reales
+    de tu proyecto Firebase.
+*/
+
+const firebaseConfig = {
+    apiKey: "COLOCA_AQUI_TU_API_KEY",
+    authDomain: "COLOCA_AQUI_TU_AUTH_DOMAIN",
+    projectId: "COLOCA_AQUI_TU_PROJECT_ID",
+    storageBucket: "COLOCA_AQUI_TU_STORAGE_BUCKET",
+    messagingSenderId: "COLOCA_AQUI_TU_MESSAGING_SENDER_ID",
+    appId: "COLOCA_AQUI_TU_APP_ID"
+};
+
+const TOTAL_EQUIPOS = 30;
+const LIMITE_HORAS = 500;
+
+let db = null;
+let auth = null;
+let usuario = null;
+let equipoActual = "C1";
+let datosEquipos = {};
+let intervalo = null;
+let temporizadorGuardado = null;
+let actualizandoDesdeNube = false;
+let guardando = false;
+let ultimaActualizacion = null;
+
+const $ = id => document.getElementById(id);
+
+function firebaseConfigurado() {
+    return firebaseConfig.apiKey &&
+        firebaseConfig.projectId &&
+        firebaseConfig.authDomain &&
+        !firebaseConfig.apiKey.includes("COLOCA_AQUI") &&
+        !firebaseConfig.projectId.includes("COLOCA_AQUI") &&
+        !firebaseConfig.authDomain.includes("COLOCA_AQUI");
 }
 
-// ALMACENAMIENTO
-const campos=[
-"marca","serie","anio","odometro","estado",
-"sistema","tipo","falla","fallaAdicionalOpcion",
-"observaciones"
-];
-
-let datos=JSON.parse(localStorage.getItem("laboratorioPB")||"{}");
-let segundos=0;
-let intervalo=null;
-let equipoActual="";
-
-const lista=document.getElementById("codigos");
-
-for(let i=1;i<=30;i++){
- let op=document.createElement("option");
- op.value="C"+i;
- lista.appendChild(op);
+function mostrarConexion(texto, color = "#b02a37") {
+    $("conexion").textContent = texto;
+    $("conexion").style.color = color;
 }
 
-// CÁLCULO DE HORAS EFECTIVAS
-function calcularHoras(){
- let odometro=parseFloat(document.getElementById("odometro").value)||0;
- let horasContador=segundos/3600;
+function crearEquipos() {
+    const contenedor = $("listaEquipos");
+    contenedor.innerHTML = "";
 
- return odometro+horasContador;
+    for (let i = 1; i <= TOTAL_EQUIPOS; i++) {
+        const codigo = "C" + i;
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.className = "equipo";
+        boton.textContent = codigo;
+        boton.dataset.codigo = codigo;
+
+        boton.addEventListener("click", () => seleccionarEquipo(codigo));
+
+        contenedor.appendChild(boton);
+    }
+
+    actualizarBotonesEquipos();
 }
 
-function actualizarTiempo(){
+function actualizarBotonesEquipos() {
+    document.querySelectorAll(".equipo").forEach(boton => {
+        const codigo = boton.dataset.codigo;
+        const registro = datosEquipos[codigo] || {};
 
- let h=Math.floor(segundos/3600);
- let m=Math.floor((segundos%3600)/60);
- let s=segundos%60;
+        boton.classList.toggle("seleccionado", codigo === equipoActual);
+        boton.classList.toggle("completo", Boolean(registro.marca || registro.estado));
 
- document.getElementById("tiempo").textContent=
- [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
-
- let totalHoras=calcularHoras();
-
- document.getElementById("horasActuales").textContent=
- totalHoras.toFixed(2)+" horas";
-
- revisarHoras();
+        boton.classList.toggle(
+            "correctivo",
+            registro.tipoMantenimiento === "Correctivo"
+        );
+    });
 }
 
-function revisarHoras(){
-
- let horas=calcularHoras();
- let alerta=document.getElementById("alertaHoras");
-
- if(horas>=500){
-  alerta.className="alerta roja";
-  alerta.textContent=
-  "¡ATENCIÓN! HA EXCEDIDO EL LÍMITE. REQUIERE MANTENIMIENTO PREVENTIVO.";
- }else{
-  alerta.className="alerta verde";
-  alerta.textContent=
-  "NO HA EXCEDIDO EL LÍMITE DE MANTENIMIENTO PREVENTIVO.";
- }
+function obtenerNumero(valor) {
+    const numero = Number(valor);
+    return Number.isFinite(numero) && numero >= 0 ? numero : 0;
 }
 
-// FORMULARIO
-function obtenerFormulario(){
+function segundosActuales(registro) {
+    if (!registro) return 0;
 
- let r={};
+    let segundos = obtenerNumero(registro.segundosAcumulados);
 
- campos.forEach(id=>{
-  r[id]=document.getElementById(id).value;
- });
+    if (registro.inicioCronometro) {
+        const inicio = new Date(registro.inicioCronometro).getTime();
 
- r.segundos=segundos;
+        if (Number.isFinite(inicio)) {
+            const diferencia = Math.max(0, (Date.now() - inicio) / 1000);
+            segundos += diferencia;
+        }
+    }
 
- return r;
+    return segundos;
 }
 
-function guardarBorrador(){
+function formatoTiempo(segundos) {
+    segundos = Math.floor(Math.max(0, segundos));
 
- if(!equipoActual)return;
+    const horas = Math.floor(segundos / 3600);
+    const minutos = Math.floor((segundos % 3600) / 60);
+    const segundosRestantes = segundos % 60;
 
- datos[equipoActual]={
-  ...datos[equipoActual],
-  ...obtenerFormulario()
- };
-
- localStorage.setItem("laboratorioPB",JSON.stringify(datos));
+    return [
+        String(horas).padStart(2, "0"),
+        String(minutos).padStart(2, "0"),
+        String(segundosRestantes).padStart(2, "0")
+    ].join(":");
 }
 
-// CAMBIAR EQUIPO
-function cambiarEquipo(){
+function obtenerDatosFormulario() {
+    const anterior = datosEquipos[equipoActual] || {};
 
- let nuevo=document.getElementById("codigo").value.trim().toUpperCase();
-
- if(!/^C([1-9]|[12][0-9]|30)$/.test(nuevo)){
-  alert("Seleccione un código entre C1 y C30.");
-  document.getElementById("codigo").value=equipoActual;
-  return;
- }
-
- pausar();
- guardarBorrador();
-
- equipoActual=nuevo;
-
- campos.forEach(id=>{
-  document.getElementById(id).value="";
- });
-
- document.getElementById("odometro").value=0;
- document.getElementById("tipo").value="Preventivo";
-
- segundos=datos[nuevo]?.segundos||0;
-
- if(datos[nuevo]){
-  campos.forEach(id=>{
-   document.getElementById(id).value=datos[nuevo][id]||"";
-  });
- }
-
- actualizarTiempo();
- evaluar();
-
- document.getElementById("mensaje").textContent=
- datos[nuevo]?.guardado
- ?"Registro guardado anteriormente."
- :"Nuevo registro para "+nuevo;
-
- actualizarPanel();
+    return {
+        marca: $("marca").value.trim(),
+        serie: $("serie").value.trim(),
+        anio: $("anio").value,
+        horometro: obtenerNumero($("horometro").value),
+        estado: $("estado").value,
+        sistema: $("sistema").value,
+        tipoMantenimiento: $("tipoMantenimiento").value,
+        fallaPrincipal: $("fallaPrincipal").value,
+        fallasAdicionales: $("fallasAdicionales").value,
+        observaciones: $("observaciones").value.trim(),
+        segundosAcumulados: obtenerNumero(anterior.segundosAcumulados),
+        inicioCronometro: anterior.inicioCronometro || null,
+        fechaRegistro: anterior.fechaRegistro || null,
+        ultimaModificacion: new Date().toISOString()
+    };
 }
 
-// GUARDAR REGISTRO
-function guardar(){
+function cargarFormulario(codigo) {
+    const registro = datosEquipos[codigo] || {};
 
- if(!equipoActual){
-  alert("Primero seleccione un código.");
-  return;
- }
+    actualizandoDesdeNube = true;
 
- let r=obtenerFormulario();
+    $("marca").value = registro.marca || "";
+    $("serie").value = registro.serie || "";
+    $("anio").value = registro.anio || "";
+    $("horometro").value = registro.horometro ?? "";
+    $("estado").value = registro.estado || "";
+    $("sistema").value = registro.sistema || "";
+    $("tipoMantenimiento").value = registro.tipoMantenimiento || "";
+    $("fallaPrincipal").value = registro.fallaPrincipal || "";
+    $("fallasAdicionales").value = registro.fallasAdicionales || "";
+    $("observaciones").value = registro.observaciones || "";
 
- if(!r.marca||!r.estado){
-  alert("Complete al menos la marca y el estado.");
-  return;
- }
+    $("tituloEquipo").textContent = "Registro del equipo " + codigo;
+    $("mensaje").textContent = "";
 
- r.guardado=true;
- r.fecha=new Date().toLocaleString();
- r.horasEfectivas=calcularHoras();
+    actualizandoDesdeNube = false;
 
- datos[equipoActual]=r;
-
- localStorage.setItem("laboratorioPB",JSON.stringify(datos));
-
- document.getElementById("mensaje").textContent=
- "¡Registro de "+equipoActual+" guardado correctamente!";
-
- actualizarPanel();
+    actualizarCronometro();
 }
 
-// PANEL GENERAL
-function actualizarPanel(){
+async function seleccionarEquipo(codigo) {
+    if (codigo === equipoActual) return;
 
- let r=Object.values(datos).filter(x=>x.guardado);
+    await guardarEnNube(false);
 
- document.getElementById("total").textContent=r.length;
-
- document.getElementById("operativos").textContent=
- r.filter(x=>x.estado==="Operativo").length;
-
- document.getElementById("nooperativos").textContent=
- r.filter(x=>x.estado==="No operativo").length;
-
- document.getElementById("preventivos").textContent=
- r.filter(x=>x.tipo==="Preventivo").length;
-
- document.getElementById("correctivos").textContent=
- r.filter(x=>x.tipo==="Correctivo").length;
+    equipoActual = codigo;
+    cargarFormulario(codigo);
+    actualizarBotonesEquipos();
 }
 
-// EVALUACIÓN DE FALLAS
-function evaluar(){
+function actualizarCronometro() {
+    const registro = datosEquipos[equipoActual] || {};
+    const segundos = segundosActuales(registro);
 
- let falla=document.getElementById("falla").value;
- let tipo=document.getElementById("tipo");
+    const horasContador = segundos / 3600;
+    const horasAproximadas = obtenerNumero($("horometro").value);
+    const horasEfectivas = horasAproximadas + horasContador;
 
- if(falla){
-  tipo.value=falla==="preventivo"?"Preventivo":"Correctivo";
- }
+    $("tiempo").textContent = formatoTiempo(segundos);
+    $("horasAproximadas").textContent = horasAproximadas.toFixed(2) + " h";
+    $("horasContador").textContent = horasContador.toFixed(2) + " h";
+    $("horasEfectivas").textContent = horasEfectivas.toFixed(2) + " h";
 
- actualizarAviso();
+    const alerta = $("alertaHoras");
+
+    if (horasEfectivas >= LIMITE_HORAS) {
+        alerta.className = "alerta alerta-roja";
+        alerta.textContent = "¡MANTENIMIENTO PREVENTIVO REQUERIDO! Se alcanzó o superó el límite de 500 horas.";
+    } else {
+        alerta.className = "alerta alerta-verde";
+        alerta.textContent = "El límite de 500 horas no ha sido superado. Faltan " +
+            (LIMITE_HORAS - horasEfectivas).toFixed(2) + " horas.";
+    }
 }
 
-function actualizarAviso(){
+function actualizarEstadisticas() {
+    let registrados = 0;
+    let preventivos = 0;
+    let correctivos = 0;
 
- let tipo=document.getElementById("tipo").value;
- let resultado=document.getElementById("resultado");
+    for (let i = 1; i <= TOTAL_EQUIPOS; i++) {
+        const registro = datosEquipos["C" + i];
 
- resultado.className="";
+        if (registro && (registro.marca || registro.estado || registro.serie)) {
+            registrados++;
+        }
 
- if(tipo==="Preventivo"){
-  resultado.classList.add("preventivo");
-  resultado.textContent=
-  "ANALIZANDO: CORRESPONDE A MANTENIMIENTO PREVENTIVO";
- }else{
-  resultado.classList.add("correctivo");
-  resultado.textContent=
-  "¡ATENCIÓN! NO CORRESPONDE A MANTENIMIENTO PREVENTIVO. REQUIERE MANTENIMIENTO CORRECTIVO.";
- }
+        if (registro && registro.tipoMantenimiento === "Preventivo") {
+            preventivos++;
+        }
+
+        if (registro && registro.tipoMantenimiento === "Correctivo") {
+            correctivos++;
+        }
+    }
+
+    $("totalEquipos").textContent = TOTAL_EQUIPOS;
+    $("totalRegistrados").textContent = registrados;
+    $("totalPreventivo").textContent = preventivos;
+    $("totalCorrectivo").textContent = correctivos;
+    $("totalPendientes").textContent = TOTAL_EQUIPOS - registrados;
+
+    actualizarBotonesEquipos();
 }
 
-// CONTADOR
-function iniciar(){
+function programarGuardado() {
+    if (actualizandoDesdeNube || !usuario) return;
 
- if(!equipoActual){
-  alert("Primero seleccione un equipo.");
-  return;
- }
+    clearTimeout(temporizadorGuardado);
 
- if(intervalo!==null)return;
-
- intervalo=setInterval(()=>{
-  segundos++;
-  actualizarTiempo();
- },1000);
+    temporizadorGuardado = setTimeout(() => {
+        guardarEnNube(false);
+    }, 1200);
 }
 
-function pausar(){
+async function guardarEnNube(mostrarMensaje = true) {
+    if (!usuario || !db || guardando) return false;
 
- clearInterval(intervalo);
- intervalo=null;
+    guardando = true;
 
- actualizarTiempo();
- guardarBorrador();
+    try {
+        const datos = obtenerDatosFormulario();
+
+        const anterior = datosEquipos[equipoActual] || {};
+
+        datos.segundosAcumulados = obtenerNumero(anterior.segundosAcumulados);
+        datos.inicioCronometro = anterior.inicioCronometro || null;
+        datos.fechaRegistro = anterior.fechaRegistro || new Date().toISOString();
+
+        datosEquipos[equipoActual] = datos;
+
+        await db.collection("equipos").doc(equipoActual).set({
+            ...datos,
+            actualizadoEn: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        ultimaActualizacion = new Date();
+
+        if (mostrarMensaje) {
+            $("mensaje").textContent = "Registro guardado correctamente en la nube.";
+            $("mensaje").style.color = "#198754";
+        }
+
+        actualizarEstadisticas();
+        actualizarCronometro();
+
+        return true;
+
+    } catch (error) {
+        console.error("Error al guardar:", error);
+
+        $("mensaje").textContent = "No se pudo guardar. Comprueba la conexión y Firebase.";
+        $("mensaje").style.color = "#dc3545";
+
+        return false;
+
+    } finally {
+        guardando = false;
+    }
 }
 
-function reiniciar(){
+async function iniciarCronometro() {
+    if (!usuario) {
+        alert("No hay conexión con Firebase.");
+        return;
+    }
 
- pausar();
- segundos=0;
- actualizarTiempo();
- guardarBorrador();
+    const registro = datosEquipos[equipoActual] || {};
+
+    if (registro.inicioCronometro) return;
+
+    const datos = obtenerDatosFormulario();
+
+    datos.segundosAcumulados = obtenerNumero(registro.segundosAcumulados);
+    datos.inicioCronometro = new Date().toISOString();
+    datos.fechaRegistro = registro.fechaRegistro || new Date().toISOString();
+
+    datosEquipos[equipoActual] = datos;
+
+    await guardarRegistroDirecto(equipoActual, datos);
+    actualizarCronometro();
 }
 
-actualizarPanel();
-actualizarTiempo();
+async function pausarCronometro() {
+    const registro = datosEquipos[equipoActual] || {};
+
+    if (!registro.inicioCronometro) return;
+
+    const segundos = segundosActuales(registro);
+
+    const datos = obtenerDatosFormulario();
+
+    datos.segundosAcumulados = segundos;
+    datos.inicioCronometro = null;
+    datos.fechaRegistro = registro.fechaRegistro || new Date().toISOString();
+
+    datosEquipos[equipoActual] = datos;
+
+    await guardarRegistroDirecto(equipoActual, datos);
+    actualizarCronometro();
+}
+
+async function reiniciarCronometro() {
+    const confirmar = confirm("¿Deseas reiniciar el contador de horas de este equipo?");
+
+    if (!confirmar) return;
+
+    const registro = datosEquipos[equipoActual] || {};
+    const datos = obtenerDatosFormulario();
+
+    datos.segundosAcumulados = 0;
+    datos.inicioCronometro = null;
+    datos.fechaRegistro = registro.fechaRegistro || new Date().toISOString();
+
+    datosEquipos[equipoActual] = datos;
+
+    await guardarRegistroDirecto(equipoActual, datos);
+    actualizarCronometro();
+}
+
+async function guardarRegistroDirecto(codigo, datos) {
+    if (!db || !usuario) return;
+
+    try {
+        await db.collection("equipos").doc(codigo).set({
+            ...datos,
+            actualizadoEn: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        $("mensaje").textContent = "Cambios guardados en la nube.";
+        $("mensaje").style.color = "#198754";
+
+    } catch (error) {
+        console.error(error);
+        $("mensaje").textContent = "Error al guardar los cambios.";
+        $("mensaje").style.color = "#dc3545";
+    }
+}
+
+async function limpiarFormulario() {
+    const confirmar = confirm("¿Deseas limpiar los campos del equipo seleccionado?");
+
+    if (!confirmar) return;
+
+    const registro = datosEquipos[equipoActual] || {};
+
+    datosEquipos[equipoActual] = {
+        segundosAcumulados: obtenerNumero(registro.segundosAcumulados),
+        inicioCronometro: registro.inicioCronometro || null,
+        fechaRegistro: registro.fechaRegistro || new Date().toISOString()
+    };
+
+    cargarFormulario(equipoActual);
+    await guardarEnNube(true);
+}
+
+function escucharCambiosFormulario() {
+    const campos = [
+        "marca",
+        "serie",
+        "anio",
+        "horometro",
+        "estado",
+        "sistema",
+        "tipoMantenimiento",
+        "fallaPrincipal",
+        "fallasAdicionales",
+        "observaciones"
+    ];
+
+    campos.forEach(id => {
+        $(id).addEventListener("input", () => {
+            actualizarCronometro();
+            programarGuardado();
+        });
+
+        $(id).addEventListener("change", () => {
+            actualizarCronometro();
+            programarGuardado();
+        });
+    });
+}
+
+function escucharBaseDeDatos() {
+    db.collection("equipos").onSnapshot(snapshot => {
+        snapshot.forEach(documento => {
+            datosEquipos[documento.id] = documento.data();
+        });
+
+        actualizarEstadisticas();
+
+        const registroActual = datosEquipos[equipoActual];
+
+        if (registroActual) {
+            cargarFormulario(equipoActual);
+        }
+
+        mostrarConexion("Conectado y sincronizado con la nube", "#198754");
+
+    }, error => {
+        console.error("Error de sincronización:", error);
+        mostrarConexion("Error de sincronización con la nube", "#dc3545");
+    });
+}
+
+async function iniciarFirebase() {
+    if (!firebaseConfigurado()) {
+        mostrarConexion("Falta configurar Firebase", "#dc3545");
+        alert("Debes colocar los datos reales de tu proyecto Firebase en firebaseConfig para activar el almacenamiento en la nube.");
+        return;
+    }
+
+    try {
+        firebase.initializeApp(firebaseConfig);
+
+        auth = firebase.auth();
+        db = firebase.firestore();
+
+        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+        if (!auth.currentUser) {
+            await auth.signInAnonymously();
+        }
+
+        usuario = auth.currentUser;
+
+        if (!usuario) {
+            throw new Error("No se pudo iniciar la sesión.");
+        }
+
+        mostrarConexion("Conectado con Firebase", "#198754");
+
+        escucharBaseDeDatos();
+
+    } catch (error) {
+        console.error("Error al iniciar Firebase:", error);
+        mostrarConexion("No se pudo conectar con Firebase", "#dc3545");
+        alert("No se pudo conectar con Firebase. Comprueba la configuración y la autenticación anónima.");
+    }
+}
+
+$("formularioEquipo").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!usuario) {
+        alert("Firebase todavía no está conectado. No se puede guardar en la nube.");
+        return;
+    }
+
+    await guardarEnNube(true);
+});
+
+$("iniciar").addEventListener("click", iniciarCronometro);
+$("pausar").addEventListener("click", pausarCronometro);
+$("reiniciar").addEventListener("click", reiniciarCronometro);
+$("limpiar").addEventListener("click", limpiarFormulario);
+
+crearEquipos();
+cargarFormulario(equipoActual);
+escucharCambiosFormulario();
+
+intervalo = setInterval(() => {
+    actualizarCronometro();
+
+    const registro = datosEquipos[equipoActual] || {};
+
+    if (registro.inicioCronometro && usuario) {
+        guardarEnNube(false);
+    }
+}, 1000);
+
+iniciarFirebase();
 
 </script>
 
